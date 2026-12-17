@@ -5,7 +5,8 @@
   "main": "./lib",
   "scripts": {
     "release": "release-it",
-    "lint": "eslint ./lib"
+    "lint": "eslint ./lib",
+    "test": "node --test"
   },
   "dependencies": {
     "@imagekit/nodejs": "7.12.1"
