@@ -46,9 +46,7 @@ For more information please check the [official documentation](https://docs.stra
 Example `.env`:
 
 ```dotenv
-IMAGEKIT_PUBLIC_KEY=ed6445336472aef39084720adcf903b9
-IMAGEKIT_PRIVATE_KEY=afbca80df2ec032de664aefb3a8579b7
-IMAGEKIT_URL_ENDPOINT=https://ik.imagekit.io/username
+IMAGEKIT_PRIVATE_KEY=private_xxxxxxxxxxxxxxxxxxxxxxxx
 IMAGEKIT_FOLDER=/production/images
 IMAGEKIT_BASE_URL=ik.imagekit.io
 ```
@@ -63,9 +61,8 @@ export default ({env}) => ({
     config: {
       provider: "strapi-provider-upload-imagekit",  // Community providers need to have the full package name
       providerOptions: {
-        publicKey: env('IMAGEKIT_PUBLIC_KEY'),
+        // Optional if the IMAGEKIT_PRIVATE_KEY environment variable is set
         privateKey: env('IMAGEKIT_PRIVATE_KEY'),
-        urlEndpoint: env('IMAGEKIT_URL_ENDPOINT'),
 
         // Optional
         params: {
@@ -102,7 +99,7 @@ export default ({env}) => ([
 ```
 
 ## Resources
-- [MIT License](LICENSE.md)
+- [MIT License](LICENCE.md)
 
 ## Links
 - [Strapi website](https://strapi.io/)
@@ -110,5 +107,5 @@ export default ({env}) => ([
 - [Strapi news on Twitter](https://twitter.com/strapijs)
 
 ## Imagekit links
-- [Imagekit node library](https://www.npmjs.com/package/imagekit)
+- [Imagekit node library](https://www.npmjs.com/package/@imagekit/nodejs)
 - [Imagekit API Docs](https://docs.imagekit.io/api-reference/api-introduction)
