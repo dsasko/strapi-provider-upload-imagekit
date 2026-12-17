@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.11.15 (2026-12-17)
+
+### Bug Fixes
+
+* use github token for release creation ([133833b](https://github.com/dsasko/strapi-provider-upload-imagekit/commit/133833b9e3b777cf60b66587307cdeee1467ccad))
+
 ## 5.11.14 (2026-12-17)
 
 ### Bug Fixes
