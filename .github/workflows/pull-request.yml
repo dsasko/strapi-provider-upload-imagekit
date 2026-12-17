@@ -5,17 +5,26 @@ on:
     branches:
       - master
 
+permissions:
+  contents: read
+
 jobs:
   test_pull_request:
-    runs-on: self-hosted
+    # GitHub-hosted: never run fork PR code on a self-hosted runner in a public repo
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - name: Setup environment
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: '24'
+          cache: npm
       - name: Install dependencies
         run: npm ci
       - name: Lint
         run: npm run lint
+      - name: Test
+        run: npm test

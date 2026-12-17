@@ -6,8 +6,12 @@ on:
       - master
 
 permissions:
-  id-token: write  # Required for OIDC
-  contents: write
+  id-token: write  # npm trusted publishing (OIDC)
+  contents: write  # release-it pushes the version commit and tag, and creates the GitHub release
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
 
 jobs:
   publish:
@@ -25,6 +29,8 @@ jobs:
         run: npm ci
       - name: Lint
         run: npm run lint
+      - name: Test
+        run: npm test
       - name: Initialize Git user
         run: |
           git config --global user.name "GitHub Actions"
