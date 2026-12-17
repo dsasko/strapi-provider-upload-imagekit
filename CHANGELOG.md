@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.11.14 (2026-12-17)
+
+### Bug Fixes
+
+* publish from github-hosted runner ([658c3f3](https://github.com/dsasko/strapi-provider-upload-imagekit/commit/658c3f3a1927e0d648e561231044a83b17e6c17f))
+
 ## 5.11.13 (2026-09-27)
 
 ### Bug Fixes
